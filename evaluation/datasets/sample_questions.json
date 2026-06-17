@@ -1,0 +1,150 @@
+[
+  {
+    "id": "q1",
+    "document": "demo",
+    "question": "Figure 1 表示什么趋势？",
+    "expected_pages": [1],
+    "expected_types": ["chart", "figure", "page_summary"],
+    "expected_answer_terms": ["上升", "84"]
+  },
+  {
+    "id": "q2",
+    "document": "demo",
+    "question": "Table 1 中哪个系统在 ChartQA 上准确率最高？",
+    "expected_pages": [2],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["Multimodal RAG", "79"]
+  },
+  {
+    "id": "q3",
+    "document": "demo",
+    "question": "这个文档系统的主要目标是什么？",
+    "expected_pages": [1, 2],
+    "expected_types": ["text", "page_summary"],
+    "expected_answer_terms": ["document understanding", "multimodal retrieval"]
+  },
+  {
+    "id": "q4",
+    "document": "demo",
+    "question": "公式 Score 表示什么？",
+    "expected_pages": [2],
+    "expected_types": ["formula", "page_summary"],
+    "expected_answer_terms": ["cosine", "keyword", "metadata"]
+  },
+  {
+    "id": "c1",
+    "document": "course",
+    "question": "评分标准中系统实现占多少权重？",
+    "expected_pages": [1],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["系统实现", "30%"]
+  },
+  {
+    "id": "c2",
+    "document": "course",
+    "question": "题目3的最低验收标准有哪些？",
+    "expected_pages": [4],
+    "expected_types": ["text", "page_summary"],
+    "expected_answer_terms": ["支持上传多页PDF或图像", "标出引用", "对比纯文本RAG与多模态RAG"]
+  },
+  {
+    "id": "c3",
+    "document": "course",
+    "question": "常用评测指标中视频问答推荐哪些指标？",
+    "expected_pages": [10],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["视频问答", "准确率", "时间戳精度"]
+  },
+  {
+    "id": "c4",
+    "document": "course",
+    "question": "任务三要求系统支持哪些文档类型？",
+    "expected_pages": [4],
+    "expected_types": ["text", "page_summary"],
+    "expected_answer_terms": ["PDF", "扫描文档", "PPT截图"]
+  },
+  {
+    "id": "q_stress_table",
+    "document": "demo",
+    "question": "只根据第 2 页表格 Table 1，指出最关键的数值或比较结论，并说明证据位置。",
+    "expected_pages": [2],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["Multimodal RAG", "79"],
+    "source_type": "table",
+    "difficulty": "stress_visual",
+    "stress_focus": "table_value_reasoning",
+    "mode_hint": "multimodal"
+  },
+  {
+    "id": "q_stress_chart",
+    "document": "demo",
+    "question": "只根据第 1 页图表 Figure 1，判断趋势变化和最终结论是什么？",
+    "expected_pages": [1],
+    "expected_types": ["chart", "figure", "page_summary"],
+    "expected_answer_terms": ["上升", "84"],
+    "source_type": "chart",
+    "difficulty": "stress_visual",
+    "stress_focus": "chart_trend_reasoning",
+    "mode_hint": "multimodal"
+  },
+  {
+    "id": "q_stress_formula",
+    "document": "demo",
+    "question": "第 2 页公式 Score 中变量关系如何解释？回答需引用公式证据。",
+    "expected_pages": [2],
+    "expected_types": ["formula", "page_summary"],
+    "expected_answer_terms": ["Score", "cosine", "keyword"],
+    "source_type": "formula",
+    "difficulty": "stress_visual",
+    "stress_focus": "formula_grounding",
+    "mode_hint": "multimodal"
+  },
+  {
+    "id": "q_stress_cross_page",
+    "document": "demo",
+    "question": "对比第 1 页和第 2 页的结构化证据，分别支持什么结论，哪一页更需要多模态 evidence？",
+    "expected_pages": [1, 2],
+    "expected_types": ["chart", "figure", "formula", "page_summary"],
+    "expected_answer_terms": ["Accuracy", "Score"],
+    "source_type": "cross_page",
+    "difficulty": "stress_cross_page",
+    "stress_focus": "cross_page_structured",
+    "mode_hint": "multimodal"
+  },
+  {
+    "id": "c_stress_score_table",
+    "document": "course",
+    "question": "只根据第 1 页评分标准表，指出系统实现、实验评测和最终汇报的权重，并说明证据位置。",
+    "expected_pages": [1],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["系统实现", "30%", "实验评测"],
+    "source_type": "table",
+    "difficulty": "stress_visual",
+    "stress_focus": "table_value_reasoning",
+    "mode_hint": "multimodal"
+  },
+  {
+    "id": "c_stress_metric_table",
+    "document": "course",
+    "question": "只根据第 10 页常用评测指标表，列出 VQA、视频问答和 AIGC 生成分别推荐哪些指标。",
+    "expected_pages": [10],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["VQA", "视频问答", "CLIP Score"],
+    "source_type": "table",
+    "difficulty": "stress_visual",
+    "stress_focus": "table_value_reasoning",
+    "mode_hint": "multimodal"
+  },
+  {
+    "id": "c_stress_cross_page",
+    "document": "course",
+    "question": "对比第 1 页评分标准表和第 10 页评测指标表，它们分别支撑报告中的哪类论证？",
+    "expected_pages": [1, 10],
+    "expected_types": ["table", "page_summary"],
+    "expected_answer_terms": ["评分标准", "评测指标"],
+    "source_type": "cross_page",
+    "difficulty": "stress_cross_page",
+    "stress_focus": "cross_page_structured",
+    "mode_hint": "multimodal"
+  }
+]

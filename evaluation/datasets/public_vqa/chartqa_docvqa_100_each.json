@@ -1,0 +1,3076 @@
+{
+  "description": "100 ChartQA + 100 DocVQA public samples for testing DocLens task 3: document understanding and multimodal retrieval QA.",
+  "count_by_dataset": {
+    "chartqa": 100,
+    "docvqa": 100
+  },
+  "samples": [
+    {
+      "id": "chartqa_001",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_001.png",
+      "question": "How many food item is shown in the bar graph?",
+      "answers": [
+        "14"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_002",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_002.png",
+      "question": "What is the difference in value between Lamb and Corn?",
+      "answers": [
+        "0.57"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_003",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_003.png",
+      "question": "How many bars are shown in the chart?",
+      "answers": [
+        "3"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_004",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_004.png",
+      "question": "Is the sum value of Madagascar more then Fiji?",
+      "answers": [
+        "No"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_005",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_005.png",
+      "question": "What's the value of the lowest bar?",
+      "answers": [
+        "23"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_006",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_006.png",
+      "question": "What is the difference between the highest and the lowest green bar??",
+      "answers": [
+        "6"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_007",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_007.png",
+      "question": "What percent who think of President Donald Trump as Dangerous?",
+      "answers": [
+        "62"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_008",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_008.png",
+      "question": "Is the sum of the percents of Charismatic and Well-qualified to be president more than A strong leader ?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_009",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_009.png",
+      "question": "What was the 4th most popular emotion?",
+      "answers": [
+        "Inspired"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_010",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_010.png",
+      "question": "How many more people felt inspired frequently than depressed frequently?",
+      "answers": [
+        "0.03"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_011",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_011.png",
+      "question": "What is the value of Slovenia in the graph?",
+      "answers": [
+        "1"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_012",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_012.png",
+      "question": "What is the difference in value between Green bar and Orange bar?",
+      "answers": [
+        "0.08"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_013",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_013.png",
+      "question": "What's the lefmost value of bar in China?",
+      "answers": [
+        "17"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_014",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_014.png",
+      "question": "What's the average of all the values in the green bars (round to one decimal)?",
+      "answers": [
+        "21.6"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_015",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_015.png",
+      "question": "What's the percentage of U.S adults who refused?",
+      "answers": [
+        "2"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_016",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_016.png",
+      "question": "Two segments have the same percentage value, what's that value?",
+      "answers": [
+        "2"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_017",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_017.png",
+      "question": "When does the line reach the peak?",
+      "answers": [
+        "2014"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_018",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_018.png",
+      "question": "When does the line have the sharpest increase?",
+      "answers": [
+        "2011"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_019",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_019.png",
+      "question": "How many colors are used in the graph?",
+      "answers": [
+        "1"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_020",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_020.png",
+      "question": "Is the sum of largest two bars is greater then the sum of smallest 3 bars?",
+      "answers": [
+        "No"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_021",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_021.png",
+      "question": "Which line represents data about boys?",
+      "answers": [
+        "green line"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_022",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_022.png",
+      "question": "When does the gap between data about boys and girls reach become largest?",
+      "answers": [
+        "2008"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_023",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_023.png",
+      "question": "Find missing data of the sequence 24, _ ,32, 33, 42?",
+      "answers": [
+        "29"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_024",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_024.png",
+      "question": "What's the ratio of the lowest value of green bars and blue bars?",
+      "answers": [
+        "1.216666667"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_025",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_025.png",
+      "question": "Is the percentage value of \"STEM\" segment 52?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_026",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_026.png",
+      "question": "Is the largest segment greater than sum of all the other segments?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_027",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_027.png",
+      "question": "What's the percentage of biggest segment?",
+      "answers": [
+        "80"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_028",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_028.png",
+      "question": "What's the difference in value of biggest and smallest segment?",
+      "answers": [
+        "77"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_029",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_029.png",
+      "question": "How many percent are fewer refugees in Jordan??",
+      "answers": [
+        "0.6"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_030",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_030.png",
+      "question": "What is the difference between the highest percentage and lowest percentage??",
+      "answers": [
+        "61"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_031",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_031.png",
+      "question": "How many years are represented on this graph?",
+      "answers": [
+        "13"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_032",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_032.png",
+      "question": "How many points/years on the Lithuania are above 10?",
+      "answers": [
+        "5"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_033",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_033.png",
+      "question": "How many are Somewhat confident that Donald Trump can Mange the executive branch effectively?",
+      "answers": [
+        "24"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_034",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_034.png",
+      "question": "Is the Not at all value of Use military force wisely more than Handle an international crisis?",
+      "answers": [
+        "No"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_035",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_035.png",
+      "question": "Which country has highest secondary graduation rate in 2018?",
+      "answers": [
+        "Italy"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_036",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_036.png",
+      "question": "Which line remains all time lower than the other two?",
+      "answers": [
+        "Mexico"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_037",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_037.png",
+      "question": "How many waited in Total for 10mins?",
+      "answers": [
+        "33"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_038",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_038.png",
+      "question": "Maximum for how long people waited when they went to vote is shown in a chart?",
+      "answers": [
+        "Over 30 mins"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_039",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_039.png",
+      "question": "How many categories are there in the chart??",
+      "answers": [
+        "4"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_040",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_040.png",
+      "question": "What is the difference between Asians and Whites degree distribution??",
+      "answers": [
+        "22"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_041",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_041.png",
+      "question": "What is the value of Favor on the blue bar?",
+      "answers": [
+        "92"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_042",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_042.png",
+      "question": "What is the product of the smallest value on the blue bar and the smallest value on the upper bar?",
+      "answers": [
+        "96"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_043",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_043.png",
+      "question": "What's the percentage of people choosing approve in Sep 2015?",
+      "answers": [
+        "21"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_044",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_044.png",
+      "question": "How much does the value of Approve decrease from Jul 2015 to Sep 2015?",
+      "answers": [
+        "12"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_045",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_045.png",
+      "question": "In which year the value of Satisfied is 20?",
+      "answers": [
+        "2009"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_046",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_046.png",
+      "question": "What's the average of last three values in green graph (round to one decimal)?",
+      "answers": [
+        "28.6"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_047",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_047.png",
+      "question": "What's the percentage of respondents who say economic ties between the U.S. and China are Bad in 2020?",
+      "answers": [
+        "68"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_048",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_048.png",
+      "question": "In which year the difference between Bad and Good graph is minimum?",
+      "answers": [
+        "2019"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_049",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_049.png",
+      "question": "What % of the people approve of the way Vladimir Putin is handling relations with Ukraine?",
+      "answers": [
+        "83"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_050",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_050.png",
+      "question": "What is the ratio of the people who approve and those who dont about Putin's handling of Corruption?",
+      "answers": [
+        "2.13"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_051",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_051.png",
+      "question": "What's the least popular game in the chart?",
+      "answers": [
+        "Simulation"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_052",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_052.png",
+      "question": "How many games in the chart have over 40 ratings?",
+      "answers": [
+        "4"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_053",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_053.png",
+      "question": "Does the light blue bar have smallest value which is 22?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_054",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_054.png",
+      "question": "Is the median value of the light green bars greater than 45?",
+      "answers": [
+        "No"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_055",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_055.png",
+      "question": "Is the color of 15% segment light green?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_056",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_056.png",
+      "question": "What's the ratio of smallest segment and second largest segment?",
+      "answers": [
+        "0.33333333"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_057",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_057.png",
+      "question": "What political party has the highest rate of 'confirmed respondents'?",
+      "answers": [
+        "Democrat (scores 60 to 100)"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_058",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_058.png",
+      "question": "What percentage of pollers did NOT have phone number?",
+      "answers": [
+        "0.01"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_059",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_059.png",
+      "question": "Which country is represented by brown color bar?",
+      "answers": [
+        "Libya"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_060",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_060.png",
+      "question": "What is the difference between maximum and minimum Human Development index across all the countries?",
+      "answers": [
+        "0.23"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_061",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_061.png",
+      "question": "What's the least value of blue graph?",
+      "answers": [
+        "28"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_062",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_062.png",
+      "question": "What's the sum of median value of blue and green graph?",
+      "answers": [
+        "87.5"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_063",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_063.png",
+      "question": "Which country data shown in the bottom bar?",
+      "answers": [
+        "UK"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_064",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_064.png",
+      "question": "What is the average of last four countries data?",
+      "answers": [
+        "50.25"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_065",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_065.png",
+      "question": "What's the value of the largest yellow bar?",
+      "answers": [
+        "72"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_066",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_066.png",
+      "question": "What's the ratio of the smallest brown and largest yellow bar?",
+      "answers": [
+        "0.633333333"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_067",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_067.png",
+      "question": "Find missing value- 2.9, 2.9, 3.5, 4.5, 5.6, 6.6, 6.8?",
+      "answers": [
+        "4.1"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_068",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_068.png",
+      "question": "What's the median value of red graph?",
+      "answers": [
+        "14.5"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_069",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_069.png",
+      "question": "What is the number of deaths per 100000 in 2002 in Colombia?",
+      "answers": [
+        "175"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_070",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_070.png",
+      "question": "Are the number of deaths per 100000 in 2002 in Slovenia more than that of Costa Rica and Colombia combined?",
+      "answers": [
+        "No"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_071",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_071.png",
+      "question": "What's the value of largest bar??",
+      "answers": [
+        "93.45"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_072",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_072.png",
+      "question": "Find out the average of the bottom two countries ??",
+      "answers": [
+        "51.04"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_073",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_073.png",
+      "question": "Is the value of light green bar 35 in 1989?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_074",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_074.png",
+      "question": "What is the average of the smallest gray bar and largest light blue bar?",
+      "answers": [
+        "21.5"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_075",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_075.png",
+      "question": "what is the value of largest bar?",
+      "answers": [
+        "3.0238"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_076",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_076.png",
+      "question": "What is the sum of the smallest three bars?",
+      "answers": [
+        "0.1922"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_077",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_077.png",
+      "question": "What is the total value of the More bar?",
+      "answers": [
+        "52"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_078",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_078.png",
+      "question": "Is the median value of all the leftmost bars greater than 50?",
+      "answers": [
+        "Yes"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_079",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_079.png",
+      "question": "Which country does the Dark green represent?",
+      "answers": [
+        "U.S."
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_080",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_080.png",
+      "question": "Which country ranked second highest in the bar chart?",
+      "answers": [
+        "UK"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_081",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_081.png",
+      "question": "What % of people say that everything possible should be done to make it easy to vote?",
+      "answers": [
+        "67"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_082",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_082.png",
+      "question": "what is the ratio of Conservatives who say that citizens should prove what they want to want versus people who say that everything should be done to make it possible to vote?",
+      "answers": [
+        "1.051388889"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_083",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_083.png",
+      "question": "What's the percentage of people choosing very for their state officials?",
+      "answers": [
+        "55"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_084",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_084.png",
+      "question": "Which category has the highest satisfaction rating?",
+      "answers": [
+        "Poll workers in your community"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_085",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_085.png",
+      "question": "Find the category from the chart, whose value is 82 and 15?",
+      "answers": [
+        "Rep/Lean Rep"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_086",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_086.png",
+      "question": "What is the ratio between good and bad in Total ?",
+      "answers": [
+        "0.484375"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_087",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_087.png",
+      "question": "Which two values are same in the upper graph?",
+      "answers": [
+        "77"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_088",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_088.png",
+      "question": "What is the sum of the three same values in the lower graph?",
+      "answers": [
+        "141"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_089",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_089.png",
+      "question": "What's the percentage of all adults who say the coronavirus outbreak is a major threat to personal financial situation?",
+      "answers": [
+        "41"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_090",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_090.png",
+      "question": "What's the ratio(A:B) of yellow bar and blue bar for Ages 18-29?",
+      "answers": [
+        "1.684722222"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_091",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_091.png",
+      "question": "Which name is represented by middle bar?",
+      "answers": [
+        "Nicaragua"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_092",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_092.png",
+      "question": "Is the average of two extreme values greater than the middle bar value?",
+      "answers": [
+        "No"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_093",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_093.png",
+      "question": "How many factors are shown in the chart?",
+      "answers": [
+        "3"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_094",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_094.png",
+      "question": "What are the sum vale of Major, Minor, and Not a factor in an Athletic ability group?",
+      "answers": [
+        "99"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_095",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_095.png",
+      "question": "Which country received the highest� Programmable aid over the years?",
+      "answers": [
+        "Solomon Islands"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_096",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_096.png",
+      "question": "Which country received the higher Country Programmable aid, Jamaica or Tonga?",
+      "answers": [
+        "Jamaica"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_097",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_097.png",
+      "question": "What is the highest value of green graph?",
+      "answers": [
+        "50"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_098",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_098.png",
+      "question": "What is the median value of Japan graph from 2013 to 2015?",
+      "answers": [
+        "35"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_099",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_099.png",
+      "question": "What is the value of Slovenia?",
+      "answers": [
+        "977633"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "chartqa_100",
+      "dataset": "chartqa",
+      "source": "HuggingFaceM4/ChartQA:test",
+      "image_path": "evaluation/datasets/public_vqa/images/chartqa_100.png",
+      "question": "What is the difference in the value of South Korea and Spain?",
+      "answers": [
+        "1.6"
+      ],
+      "question_types": [
+        "chart"
+      ],
+      "metric": "relaxed_accuracy"
+    },
+    {
+      "id": "docvqa_001",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_001.png",
+      "question": "What is the ‘actual’ value per 1000, during the year 1975?",
+      "answers": [
+        "0.28"
+      ],
+      "question_types": [
+        "figure/diagram"
+      ],
+      "doc_id": "14465",
+      "question_id": "49153",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_002",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_002.png",
+      "question": "What is name of university?",
+      "answers": [
+        "university of california",
+        "University of California",
+        "university of california, san diego"
+      ],
+      "question_types": [
+        "others"
+      ],
+      "doc_id": "7027",
+      "question_id": "24580",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_003",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_003.png",
+      "question": "What is the name of the company?",
+      "answers": [
+        "itc limited",
+        "ITC Limited"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4733",
+      "question_id": "57349",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_004",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_004.png",
+      "question": "Where is the university located ?",
+      "answers": [
+        "san diego",
+        "San Diego"
+      ],
+      "question_types": [
+        "others"
+      ],
+      "doc_id": "7027",
+      "question_id": "24581",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_005",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_005.png",
+      "question": "To whom is the document sent?",
+      "answers": [
+        "Paul"
+      ],
+      "question_types": [
+        "handwritten",
+        "form"
+      ],
+      "doc_id": "7027",
+      "question_id": "24582",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_006",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_006.png",
+      "question": "What the location address of NSDA?",
+      "answers": [
+        "1128 SIXTEENTH ST., N. W., WASHINGTON, D. C. 20036",
+        "1128 sixteenth st., N. W., washington, D. C. 20036"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "11190",
+      "question_id": "39079",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_007",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_007.png",
+      "question": "What is ITC's brand of Atta featured in the advertisement?",
+      "answers": [
+        "aashirvaad",
+        "Aashirvaad"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4733",
+      "question_id": "57357",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_008",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_008.png",
+      "question": "What is the name of foundation?",
+      "answers": [
+        "The Robert A. Welch Foundation"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "6982",
+      "question_id": "24426",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_009",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_009.png",
+      "question": "What time is the ‘coffee break’?",
+      "answers": [
+        "11:14 to 11:39 a.m.",
+        "11.14 to 11.39 a.m."
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "14281",
+      "question_id": "49168",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_010",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_010.png",
+      "question": "According to budget request summary what is total amount of other expenses??",
+      "answers": [
+        "$975.00",
+        "975.00"
+      ],
+      "question_types": [
+        "form",
+        "table/list"
+      ],
+      "doc_id": "6982",
+      "question_id": "24423",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_011",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_011.png",
+      "question": "Who is ‘presiding’ TRRF GENERAL SESSION (PART 1)?",
+      "answers": [
+        "TRRF Vice President",
+        "lee a. waller"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "14281",
+      "question_id": "49172",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_012",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_012.png",
+      "question": "What is the name of the choco fills advertised?",
+      "answers": [
+        "dark fantasy",
+        "Dark fantasy"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4733",
+      "question_id": "57364",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_013",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_013.png",
+      "question": "What is the name of the fashion wear/clothing advertise",
+      "answers": [
+        "wills lifestyle",
+        "Wills Lifestyle"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4733",
+      "question_id": "57366",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_014",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_014.png",
+      "question": "How many nomination committee meetings has Y. C. Deveshwar attended?",
+      "answers": [
+        "2"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4751",
+      "question_id": "57368",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_015",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_015.png",
+      "question": "What time is ‘question and answers ‘session?",
+      "answers": [
+        "12:25 to 12:58 p.m."
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "14281",
+      "question_id": "49177",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_016",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_016.png",
+      "question": "How many nomination committee meetings has S. Banerjee attended?",
+      "answers": [
+        "2"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4751",
+      "question_id": "57370",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_017",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_017.png",
+      "question": "What is the 'no. of persons present' for the sustainability committee meeting held on 5th April, 2012?",
+      "answers": [
+        "6"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4751",
+      "question_id": "57371",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_018",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_018.png",
+      "question": "What is the committee strength for the sustainability committee meeting held on 5th April, 2012?",
+      "answers": [
+        "6"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4751",
+      "question_id": "57372",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_019",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_019.png",
+      "question": "What session is at 2.00 to 5.00p.m.?",
+      "answers": [
+        "trrf scientific advisory council meeting",
+        "TRRF Scientific Advisory Council Meeting"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "14281",
+      "question_id": "49181",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_020",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_020.png",
+      "question": "How many sustainability committee meetings has Y. C. Deveshwar attended?",
+      "answers": [
+        "3"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4751",
+      "question_id": "57373",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_021",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_021.png",
+      "question": "What is the name of the company?",
+      "answers": [
+        "cigfil limited",
+        "CIGFIL LIMITED"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4752",
+      "question_id": "57374",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_022",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_022.png",
+      "question": "Where is the company located?",
+      "answers": [
+        "chennai",
+        "Chennai"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4752",
+      "question_id": "57375",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_023",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_023.png",
+      "question": "What is the % of raw material imported in the current year?",
+      "answers": [
+        "(79.23%)",
+        "79.23%",
+        "79.23"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "4752",
+      "question_id": "57376",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_024",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_024.png",
+      "question": "What time is “introductory remarks” session?",
+      "answers": [
+        "11:39 to 11:44 a.m.",
+        "11.39 to 11.44 a.m."
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "14281",
+      "question_id": "49187",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_025",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_025.png",
+      "question": "Why Taco Bell's strong consumer base decreased?",
+      "answers": [
+        "As competitor's joined the price war"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "5177",
+      "question_id": "16424",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_026",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_026.png",
+      "question": "What is the % of raw material imported in the previous year?",
+      "answers": [
+        "82.85",
+        "82.85%",
+        "(82.85%)"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "4752",
+      "question_id": "57386",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_027",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_027.png",
+      "question": "What is the % value of indigenous raw material in the current year?",
+      "answers": [
+        "20.77%",
+        "20.77",
+        "(20.77%)"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "4752",
+      "question_id": "57387",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_028",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_028.png",
+      "question": "What is the % value of indigenous raw material in the previous year?",
+      "answers": [
+        "17.15",
+        "17.15%",
+        "(17.15%)"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "4752",
+      "question_id": "57388",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_029",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_029.png",
+      "question": "What is the name of the Dealer ?",
+      "answers": [
+        "A. C. Monk"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5178",
+      "question_id": "16429",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_030",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_030.png",
+      "question": "What is the page no mentioned in this document?",
+      "answers": [
+        "31"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "5177",
+      "question_id": "16430",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_031",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_031.png",
+      "question": "What is the name of the company?",
+      "answers": [
+        "ITC Limited"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4772",
+      "question_id": "57391",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_032",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_032.png",
+      "question": "Where is the ITC Life Sciences and Technology Centre?",
+      "answers": [
+        "bengaluru",
+        "Bengaluru",
+        "in Bengaluru"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4772",
+      "question_id": "57395",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_033",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_033.png",
+      "question": "How many grass/straw pieces of matter is found in the core samples ?",
+      "answers": [
+        "2"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5178",
+      "question_id": "16437",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_034",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_034.png",
+      "question": "How many lint/string pieces of matter is found in the core samples ?",
+      "answers": [
+        "22"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5178",
+      "question_id": "16440",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_035",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_035.png",
+      "question": "Who was the director having the highest number of options ?",
+      "answers": [
+        "y. c. deveshwar",
+        "Y.  C. Deveshwar"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4780",
+      "question_id": "57402",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_036",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_036.png",
+      "question": "What is the no. of options held by S. H. Khan?",
+      "answers": [
+        "10,000"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4780",
+      "question_id": "57403",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_037",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_037.png",
+      "question": "What is the no. of Ordinary shares held by Y. C. Deveshwar?",
+      "answers": [
+        "24,26,435"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4780",
+      "question_id": "57404",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_038",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_038.png",
+      "question": "What percentage of smokers feel the need to find more excitement and sensation in life?",
+      "answers": [
+        "70%",
+        "70"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5181",
+      "question_id": "16444",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_039",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_039.png",
+      "question": "What is the no. of Ordinary shares held by N. Anand?",
+      "answers": [
+        "14,000"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "4780",
+      "question_id": "57407",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_040",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_040.png",
+      "question": "What percentage of non-smokers feel the need to restore romance and mystery to modern life?",
+      "answers": [
+        "57",
+        "57%"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5181",
+      "question_id": "16447",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_041",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_041.png",
+      "question": "What is the name of the company?",
+      "answers": [
+        "ITC LIMITED",
+        "ITC Limited"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4806",
+      "question_id": "57409",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_042",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_042.png",
+      "question": "What is the title of the document ?",
+      "answers": [
+        "The Environment"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "5185",
+      "question_id": "16450",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_043",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_043.png",
+      "question": "What is the year mentioned at the top of the page?",
+      "answers": [
+        "2013"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4806",
+      "question_id": "57410",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_044",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_044.png",
+      "question": "How many 'energetic and popular brands' has ITC created?",
+      "answers": [
+        "50"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57411",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_045",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_045.png",
+      "question": "Name the 4 significant personal care brands of ITC?",
+      "answers": [
+        "Essenza Di Wills, Fiama Di Wills, Vivel and Superia"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57413",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_046",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_046.png",
+      "question": "What are the 2 educational/stationary brands of ITC?",
+      "answers": [
+        "Classmate and Paperkraft"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57414",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_047",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_047.png",
+      "question": "What are the 2 lifestyle & apparel brands of ITC?",
+      "answers": [
+        "Wills Lifestyle and John Players"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57415",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_048",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_048.png",
+      "question": "What is the name of the ITC Agarbatti brand?",
+      "answers": [
+        "Mangaldeep"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57416",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_049",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_049.png",
+      "question": "What is the name of ITC's matches brand?",
+      "answers": [
+        "Aim"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57417",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_050",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_050.png",
+      "question": "What is the 'credo' of ITC Hotels?",
+      "answers": [
+        "Responsible Luxury",
+        "\"Responsible Luxury\""
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "4806",
+      "question_id": "57418",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_051",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_051.png",
+      "question": "What is cost of liquid nitrogen",
+      "answers": [
+        "$200",
+        "200"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "6986",
+      "question_id": "24437",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_052",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_052.png",
+      "question": "What is cost of chemicals and supplies?",
+      "answers": [
+        "$485",
+        "485"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "6986",
+      "question_id": "24438",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_053",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_053.png",
+      "question": "What percentage of non-smokers feel there should be less emphasis on money in our seciety?",
+      "answers": [
+        "82%",
+        "82"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5181",
+      "question_id": "16455",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_054",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_054.png",
+      "question": "What is the main title of this document?",
+      "answers": [
+        "Emotional Enhancement"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "5181",
+      "question_id": "16456",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_055",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_055.png",
+      "question": "What is the page no mentioned in this document?",
+      "answers": [
+        "29"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "5181",
+      "question_id": "16463",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_056",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_056.png",
+      "question": "Which college's name is specified in the logo?",
+      "answers": [
+        "meharry medical college",
+        "MEHARRY MEDICAL COLLEGE"
+      ],
+      "question_types": [
+        "layout",
+        "Image/Photo"
+      ],
+      "doc_id": "14228",
+      "question_id": "49234",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_057",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_057.png",
+      "question": "Which branch of Scissors has been launched on Kerala and Tamil Nadu?",
+      "answers": [
+        "Scissors Menthol Fresh",
+        "Menthol Fresh"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4779",
+      "question_id": "57428",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_058",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_058.png",
+      "question": "What is date?",
+      "answers": [
+        "February 24",
+        "February 24 .1966",
+        "February 24 1966"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "6986",
+      "question_id": "24440",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_059",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_059.png",
+      "question": "What percentage of non-smokers feel the need to find more excitement and sensation in life?",
+      "answers": [
+        "64%",
+        "64"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "5181",
+      "question_id": "16468",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_060",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_060.png",
+      "question": "What is the tagline with 'Wendell Rodricks' name?",
+      "answers": [
+        "Wendell Rodricks Now At Wills Lifestyle"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4779",
+      "question_id": "57431",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_061",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_061.png",
+      "question": "What is the page no mentioned in this document?",
+      "answers": [
+        "16"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "5189",
+      "question_id": "16473",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_062",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_062.png",
+      "question": "Who supported the workshop?",
+      "answers": [
+        "GENERAL FOOD FUND, INC"
+      ],
+      "question_types": [
+        "form"
+      ],
+      "doc_id": "14228",
+      "question_id": "49242",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_063",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_063.png",
+      "question": "What is written in the picture of title 'John Players Jeans'?",
+      "answers": [
+        "johnplayers jeans"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4779",
+      "question_id": "57439",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_064",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_064.png",
+      "question": "In which states the brand 'Royal Special Filter' has been launched?",
+      "answers": [
+        "Uttar Pradesh and Kerala"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4779",
+      "question_id": "57440",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_065",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_065.png",
+      "question": "How many children were found to be unsatisfactory for study and returned ?",
+      "answers": [
+        "seven",
+        "7"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9252",
+      "question_id": "32870",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_066",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_066.png",
+      "question": "What was Final Wt of the child who had an initial Wt of 61.5 lbs ?",
+      "answers": [
+        "58.5"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9252",
+      "question_id": "32871",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_067",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_067.png",
+      "question": "How many days were the subject J.W. on baseline diet ?",
+      "answers": [
+        "40"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9252",
+      "question_id": "32872",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_068",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_068.png",
+      "question": "How many days were the subject J.W. on dilution ?",
+      "answers": [
+        "30"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9252",
+      "question_id": "32873",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_069",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_069.png",
+      "question": "What is the age of subject B.L. ?",
+      "answers": [
+        "5"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9252",
+      "question_id": "32874",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_070",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_070.png",
+      "question": "What was the initial wt. of subject C.R. ?",
+      "answers": [
+        "33.0"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9252",
+      "question_id": "32875",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_071",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_071.png",
+      "question": "What was the final wt. of subject S.D. ?",
+      "answers": [
+        "37.0"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9252",
+      "question_id": "32876",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_072",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_072.png",
+      "question": "How many rats were were fed the control diet?",
+      "answers": [
+        "TEN",
+        "ten",
+        "ten male rats"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9253",
+      "question_id": "32877",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_073",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_073.png",
+      "question": "For how long were the rats on control diet ?",
+      "answers": [
+        "FOUR WEEKS",
+        "four weeks"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9253",
+      "question_id": "32878",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_074",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_074.png",
+      "question": "From which vein was whole blood drawn for the determination of serum cholesterol ?",
+      "answers": [
+        "CAUDAL VEIN",
+        "caudal vein"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9253",
+      "question_id": "32879",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_075",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_075.png",
+      "question": "What is the name of the company?",
+      "answers": [
+        "ITC Limited"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4826",
+      "question_id": "57449",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_076",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_076.png",
+      "question": "What was the diet fed to the #1 group ?",
+      "answers": [
+        "BASAL DIET",
+        "basal diet"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9253",
+      "question_id": "32881",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_077",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_077.png",
+      "question": "What was the cholesterol by the 4th wk for #1 rats?",
+      "answers": [
+        "103"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9253",
+      "question_id": "32882",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_078",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_078.png",
+      "question": "Who has prepared the directory of services?",
+      "answers": [
+        "PLATTE COUNTY VOLUNTEERS AGAINST HUNGER",
+        "Platte county volunteers against hunger"
+      ],
+      "question_types": [
+        "form",
+        "layout"
+      ],
+      "doc_id": "9307",
+      "question_id": "32883",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_079",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_079.png",
+      "question": "What is the name on the building in the last picture?",
+      "answers": [
+        "itc",
+        "ITC"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4826",
+      "question_id": "57452",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_080",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_080.png",
+      "question": "What is the population in the county 'Scott' ?",
+      "answers": [
+        "34,400"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9265",
+      "question_id": "32885",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_081",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_081.png",
+      "question": "What % of families are in poverty in the county 'Stoddard' ?",
+      "answers": [
+        "29.9"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9265",
+      "question_id": "32886",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_082",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_082.png",
+      "question": "What type of financial information of ITC Ltd. is this?",
+      "answers": [
+        "report and accounts",
+        "Report and Accounts",
+        "report and accounts 2013"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "4826",
+      "question_id": "57454",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_083",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_083.png",
+      "question": "What is the service provided by 'Container Services' for the frozen shipments from west coast to Hawaii ?",
+      "answers": [
+        "ltl service",
+        "LTL Service",
+        "LTL"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "14184",
+      "question_id": "49263",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_084",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_084.png",
+      "question": "How many public assistance recipients in the county Lawrence?",
+      "answers": [
+        "1,423"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9265",
+      "question_id": "32889",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_085",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_085.png",
+      "question": "What is the population in the 'Newton' county ?",
+      "answers": [
+        "33,600"
+      ],
+      "question_types": [
+        "table/list"
+      ],
+      "doc_id": "9265",
+      "question_id": "32890",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_086",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_086.png",
+      "question": "As per NIH's belief, who are the persons most capable of evaluating a scientific field?",
+      "answers": [
+        "scientists",
+        "scientists themselves"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9257",
+      "question_id": "32891",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_087",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_087.png",
+      "question": "Who was the chief of the scientific evaluation section?",
+      "answers": [
+        "Dr. Joseph C. Hwang"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9257",
+      "question_id": "32892",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_088",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_088.png",
+      "question": "Who was the Associate director for research analysis and evaluation then?",
+      "answers": [
+        "Dr. Arley T. Bever"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9257",
+      "question_id": "32893",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_089",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_089.png",
+      "question": "how many conferences were held in the fall of 1968 ?",
+      "answers": [
+        "four",
+        "four conferences"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9257",
+      "question_id": "32894",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_090",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_090.png",
+      "question": "Who is the new manager for  Edinburg Ice and Cold Storage ?",
+      "answers": [
+        "esequiel granado",
+        "Esequiel Granado"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "14184",
+      "question_id": "49274",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_091",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_091.png",
+      "question": "What is the subject of the memorandum ?",
+      "answers": [
+        "Steering Committee Meeting",
+        "Steering committee Meeting"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "9419",
+      "question_id": "32896",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_092",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_092.png",
+      "question": "TO whom is the memorandum addressed ?",
+      "answers": [
+        "Volunteers Against Hunger Steering Committee",
+        "Volunteers against Hunger Steering committee"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "9419",
+      "question_id": "32897",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_093",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_093.png",
+      "question": "Who has sent the memorandum ?",
+      "answers": [
+        "Bert Shulimson",
+        "Bert Shulimson , Executive Secretary"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "9419",
+      "question_id": "32898",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_094",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_094.png",
+      "question": "What is the brand name of the chips/snacks produced by ITC?",
+      "answers": [
+        "bingo",
+        "Bingo!"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4848",
+      "question_id": "57475",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_095",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_095.png",
+      "question": "Where is the meeting of the steering committee planned at ?",
+      "answers": [
+        "Holiday Inn Downtown , Jefferson City , Missouri",
+        "Holiday Inn Downtown, Jefferson City, Missouri",
+        "Holiday Inn Downtown"
+      ],
+      "question_types": [
+        "free_text"
+      ],
+      "doc_id": "9419",
+      "question_id": "32900",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_096",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_096.png",
+      "question": "What is the brand name of the tofee/candy confectioneries produced by ITC?",
+      "answers": [
+        "candyman",
+        "Candyman"
+      ],
+      "question_types": [
+        "Image/Photo"
+      ],
+      "doc_id": "4848",
+      "question_id": "57476",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_097",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_097.png",
+      "question": "What is the title in the last rectangle ?",
+      "answers": [
+        "available",
+        "Available"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "14184",
+      "question_id": "49279",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_098",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_098.png",
+      "question": "What is the title in the first rectangle ?",
+      "answers": [
+        "wanted",
+        "Wanted"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "14184",
+      "question_id": "49285",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_099",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_099.png",
+      "question": "Which company has vacancies to the post of general manager and operating engineer?",
+      "answers": [
+        "independent ice and cold storage co.",
+        "Independent Ice and Cold Storage Co."
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "14184",
+      "question_id": "49292",
+      "metric": "anls"
+    },
+    {
+      "id": "docvqa_100",
+      "dataset": "docvqa",
+      "source": "lmms-lab/DocVQA:DocVQA:validation",
+      "image_path": "evaluation/datasets/public_vqa/images/docvqa_100.png",
+      "question": "What is the title of the document ?",
+      "answers": [
+        "Menopausal Health Publication Management"
+      ],
+      "question_types": [
+        "layout"
+      ],
+      "doc_id": "5232",
+      "question_id": "16529",
+      "metric": "anls"
+    }
+  ]
+}
