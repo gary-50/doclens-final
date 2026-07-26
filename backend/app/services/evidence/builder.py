@@ -9,6 +9,7 @@ from typing import Any
 
 from app.core.config import CACHE_DIR
 from app.core.jsonio import write_json_atomic
+from app.services._common import normalize_bbox as _normalize_bbox
 from app.services.ingestion.pdf_parser import split_text
 from app.services.models.gateway import MissingApiKey, ModelGateway, ModelGatewayError
 from app.services.models.prompts import PAGE_ANALYSIS_PROMPT
@@ -477,20 +478,6 @@ def _normalize_type(value: str) -> str:
     if "公式" in lowered or "formula" in lowered:
         return "formula"
     return "figure"
-
-
-def _normalize_bbox(value: Any) -> list[float] | None:
-    if not isinstance(value, list) or len(value) != 4:
-        return None
-    try:
-        coords = [float(item) for item in value]
-    except (TypeError, ValueError):
-        return None
-    if any(coord < 0 or coord > 1 for coord in coords):
-        return None
-    if coords[0] >= coords[2] or coords[1] >= coords[3]:
-        return None
-    return coords
 
 
 def _parse_json_object(text: str) -> dict[str, Any]:

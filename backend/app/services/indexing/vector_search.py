@@ -4,6 +4,7 @@ import hashlib
 import math
 import re
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
@@ -12,11 +13,39 @@ from PIL import Image, ImageOps
 
 from app.core.config import CACHE_DIR
 from app.db.repository import Repository, new_id
+from app.services._common import dedupe, normalize_bbox
 from app.services.models.gateway import ModelGateway, local_hash_embedding
 from app.services.schemas import EvidenceRecord
 
 VISUAL_EMBEDDING_TYPES = {"page_summary", "page_image", "chart", "figure", "table", "formula"}
 REGION_EMBEDDING_TYPES = {"chart", "figure", "table", "formula"}
+
+
+@dataclass(frozen=True)
+class _QueryProfile:
+    """问题级别的预计算结果：类型判定、显式页码、查询扩展词。
+
+    这些量只依赖问题本身，与候选证据无关；在检索入口计算一次后传给
+    逐行打分函数，避免对每条 embedding 行重复执行正则和集合运算。
+    """
+
+    query: str
+    question_type: str
+    tokens: frozenset[str]
+    explicit_pages: tuple[int, ...]
+    expansion_terms: frozenset[str]
+
+
+def _query_profile(question: str) -> _QueryProfile:
+    tokens = frozenset(_tokens(question))
+    qtype = question_type(question)
+    return _QueryProfile(
+        query=question,
+        question_type=qtype,
+        tokens=tokens,
+        explicit_pages=tuple(_explicit_pages(question)),
+        expansion_terms=frozenset(_query_expansion_terms(question, qtype, tokens)),
+    )
 
 
 def build_embeddings(
@@ -99,7 +128,7 @@ def _page_image_path(
 
 
 def _embedding_region_crop(item: EvidenceRecord, page_image: str) -> str:
-    bbox = _valid_bbox(item.bbox)
+    bbox = normalize_bbox(item.bbox)
     if not bbox:
         return ""
     source = Path(page_image)
@@ -138,20 +167,6 @@ def _embedding_region_crop(item: EvidenceRecord, page_image: str) -> str:
     return str(target)
 
 
-def _valid_bbox(value: Any) -> list[float] | None:
-    if not isinstance(value, list) or len(value) != 4:
-        return None
-    try:
-        bbox = [float(item) for item in value]
-    except (TypeError, ValueError):
-        return None
-    if any(item < 0.0 or item > 1.0 for item in bbox):
-        return None
-    if bbox[0] >= bbox[2] or bbox[1] >= bbox[3]:
-        return None
-    return bbox
-
-
 def retrieve(
     repository: Repository,
     document_id: str,
@@ -182,12 +197,13 @@ def retrieve(
         model = "hashing-256"
     if not rows:
         return []
+    profile = _query_profile(question)
     query_embedding = local_hash_embedding(question) if use_local_fallback else gateway.embed_texts([question])[0]
     query_vector = np.asarray(query_embedding, dtype=np.float32)
-    ranked = _rank_embedding_rows(question, _tokens(question), rows, query_vector, provider, model)
+    ranked = _rank_embedding_rows(profile, rows, query_vector, provider, model)
     ranked.sort(key=lambda pair: pair[0], reverse=True)
     hits = _select_diverse_hits(ranked, top_k)
-    return _add_structured_companions(repository, document_id, question, hits, top_k, mode)
+    return _add_structured_companions(repository, document_id, profile, hits, top_k, mode)
 
 
 def retrieve_across_documents(
@@ -223,14 +239,13 @@ def retrieve_across_documents(
                 fallback_rows.extend(rows)
     if not primary_rows and not fallback_rows:
         return []
-    query_tokens = _tokens(question)
+    profile = _query_profile(question)
     ranked: list[tuple[float, EvidenceRecord]] = []
     if primary_rows:
         query_vector = np.asarray(gateway.embed_texts([question])[0], dtype=np.float32)
         ranked.extend(
             _rank_embedding_rows(
-                question,
-                query_tokens,
+                profile,
                 primary_rows,
                 query_vector,
                 gateway.embedding_provider,
@@ -240,7 +255,7 @@ def retrieve_across_documents(
     if fallback_rows:
         query_vector = np.asarray(local_hash_embedding(question), dtype=np.float32)
         ranked.extend(
-            _rank_embedding_rows(question, query_tokens, fallback_rows, query_vector, "local-hash", "hashing-256")
+            _rank_embedding_rows(profile, fallback_rows, query_vector, "local-hash", "hashing-256")
         )
     ranked.sort(key=lambda pair: pair[0], reverse=True)
     hits = _select_diverse_hits(ranked, top_k)
@@ -296,8 +311,7 @@ def _ensure_document_coverage(
 
 
 def _rank_embedding_rows(
-    question: str,
-    query_tokens: set[str],
+    profile: _QueryProfile,
     rows: list[dict[str, Any]],
     query_vector: np.ndarray,
     provider: str,
@@ -310,7 +324,7 @@ def _rank_embedding_rows(
     ranked: list[tuple[float, EvidenceRecord]] = []
     for score, row in zip(scores.tolist(), rows, strict=True):
         item = EvidenceRecord.from_dict(row["evidence"])
-        breakdown = _score_breakdown(question, query_tokens, item, float(score))
+        breakdown = _score_breakdown(profile, item, float(score))
         boosted = float(breakdown["total_score"])
         item.score = boosted
         item.metadata = {
@@ -345,19 +359,19 @@ def question_type(question: str) -> str:
 def _add_structured_companions(
     repository: Repository,
     document_id: str,
-    question: str,
+    profile: _QueryProfile,
     hits: list[EvidenceRecord],
     top_k: int,
     mode: str,
 ) -> list[EvidenceRecord]:
-    qtype = question_type(question)
+    qtype = profile.question_type
     companion_types = _companion_types(qtype, mode)
     if not companion_types or not hits:
         return hits
     existing_ids = {item.id for item in hits}
     existing_types = {item.type for item in hits}
     existing_pairs = {(item.page_no, item.type) for item in hits}
-    pages = _ordered_unique([item.page_no for item in hits] + _explicit_pages(question))
+    pages = dedupe([item.page_no for item in hits] + list(profile.explicit_pages))
     companions: list[EvidenceRecord] = []
     type_rank = {item_type: index for index, item_type in enumerate(companion_types)}
     allow_repeat_types = qtype == "cross_page_question"
@@ -375,7 +389,7 @@ def _add_structured_companions(
                     continue
             elif item.type in existing_types:
                 continue
-            breakdown = _companion_breakdown(question, item)
+            breakdown = _companion_breakdown(profile, item)
             item.score = float(breakdown["total_score"])
             item.metadata = {
                 **item.metadata,
@@ -405,8 +419,8 @@ def _companion_types(qtype: str, mode: str) -> list[str]:
     return []
 
 
-def _companion_breakdown(query: str, item: EvidenceRecord) -> dict[str, Any]:
-    breakdown = _score_breakdown(query, _tokens(query), item, 0.0)
+def _companion_breakdown(profile: _QueryProfile, item: EvidenceRecord) -> dict[str, Any]:
+    breakdown = _score_breakdown(profile, item, 0.0)
     breakdown["companion_boost"] = 0.18
     breakdown["total_score"] = round(float(breakdown["total_score"]) + 0.18, 6)
     return breakdown
@@ -550,42 +564,29 @@ def _chinese_ngrams(terms: list[str]) -> set[str]:
 
 
 def _explicit_pages(text: str) -> list[int]:
-    return _ordered_unique(int(match.group(1)) for match in re.finditer(r"第\s*(\d+)\s*页", text))
-
-
-def _ordered_unique(values: Any) -> list[Any]:
-    ordered: list[Any] = []
-    seen: set[Any] = set()
-    for value in values:
-        if value in seen:
-            continue
-        seen.add(value)
-        ordered.append(value)
-    return ordered
+    return dedupe(int(match.group(1)) for match in re.finditer(r"第\s*(\d+)\s*页", text))
 
 
 def _score_breakdown(
-    query: str,
-    query_tokens: set[str],
+    profile: _QueryProfile,
     item: EvidenceRecord,
     vector_score: float,
 ) -> dict[str, Any]:
     haystack = f"{item.title}\n{item.content}".lower()
     keyword_boost = 0.0
     matched_terms: list[str] = []
-    for token in query_tokens:
+    for token in profile.tokens:
         if token and token.lower() in haystack:
             keyword_boost += 0.035
             matched_terms.append(token)
     keyword_boost = min(keyword_boost, 0.245)
     page_boost = 0.0
-    if item.page_no in _explicit_pages(query):
+    if item.page_no in profile.explicit_pages:
         page_boost += 0.28
-    qtype = question_type(query)
-    expanded_terms = _query_expansion_terms(query, qtype, query_tokens)
+    qtype = profile.question_type
     matched_expansions = [
         term
-        for term in expanded_terms
+        for term in profile.expansion_terms
         if term.lower() in haystack and term.lower() not in {matched.lower() for matched in matched_terms}
     ]
     semantic_boost = min(len(matched_expansions) * 0.026, 0.208)
@@ -629,11 +630,11 @@ def _score_breakdown(
         "total_score": round(total, 6),
         "matched_terms": sorted(matched_terms)[:12],
         "matched_expansions": sorted(matched_expansions)[:12],
-        "expanded_terms": sorted(expanded_terms)[:18],
+        "expanded_terms": sorted(profile.expansion_terms)[:18],
     }
 
 
-def _query_expansion_terms(query: str, qtype: str, query_tokens: set[str]) -> set[str]:
+def _query_expansion_terms(query: str, qtype: str, query_tokens: frozenset[str]) -> set[str]:
     lowered = query.lower()
     terms: set[str] = set()
     if qtype == "cross_page_question":

@@ -493,6 +493,9 @@ def _generate_answer(
     if not evidence:
         return "当前文档还没有可用证据，无法回答。请先完成解析和索引。"
 
+    if not use_model or not gateway.config.has_api_key:
+        return _local_template_answer(question, evidence, use_model)
+
     image_path = _select_image(question, evidence, page_lookup, mode=mode)
     prompt_template = IMAGE_GROUNDED_ANSWER_PROMPT if image_path and mode == "multimodal" else ANSWER_PROMPT
     prompt = prompt_template.format(
@@ -500,35 +503,56 @@ def _generate_answer(
         history_text=history or "无",
         evidence_text=_format_evidence(evidence),
     )
-    if use_model and gateway.config.has_api_key:
-        try:
-            if image_path:
-                if mode == "multimodal" and _should_use_direct_visual_answer(question, evidence):
-                    direct_answer = gateway.vision_chat(_direct_visual_qa_prompt(question), image_path)
-                    if direct_answer.strip() and not _looks_like_insufficient_answer(direct_answer):
-                        return _format_direct_visual_answer(
-                            direct_answer,
-                            evidence,
-                            page_lookup,
-                            image_path,
-                        )
-                answer = gateway.vision_chat(prompt, image_path)
-                if mode == "multimodal" and _looks_like_insufficient_answer(answer):
-                    retry_prompt = _image_direct_retry_prompt(
-                        question=question,
-                        history=history,
-                        evidence=evidence,
-                    )
-                    try:
-                        retry_answer = gateway.vision_chat(retry_prompt, image_path, force_refresh=True)
-                        if retry_answer.strip() and not _looks_like_insufficient_answer(retry_answer):
-                            return retry_answer
-                    except (MissingApiKey, ModelGatewayError):
-                        pass
-                return answer
+    try:
+        if not image_path:
             return gateway.chat(prompt)
-        except (MissingApiKey, ModelGatewayError) as exc:
-            return _fallback_answer(question, evidence, f"模型回答失败：{exc}")
+        if mode == "multimodal" and _should_use_direct_visual_answer(question, evidence):
+            direct_answer = gateway.vision_chat(_direct_visual_qa_prompt(question), image_path)
+            if direct_answer.strip() and not _looks_like_insufficient_answer(direct_answer):
+                return _format_direct_visual_answer(
+                    direct_answer,
+                    evidence,
+                    page_lookup,
+                    image_path,
+                )
+        return _vision_answer_with_retry(
+            gateway,
+            prompt,
+            image_path,
+            question=question,
+            history=history,
+            evidence=evidence,
+            mode=mode,
+        )
+    except (MissingApiKey, ModelGatewayError) as exc:
+        return _fallback_answer(question, evidence, f"模型回答失败：{exc}")
+
+
+def _vision_answer_with_retry(
+    gateway: ModelGateway,
+    prompt: str,
+    image_path: str,
+    *,
+    question: str,
+    history: str,
+    evidence: list[EvidenceRecord],
+    mode: str,
+) -> str:
+    """视觉问答；multimodal 模式下若首答疑似“证据不足”，改用直读原图的提示词重试一次。"""
+    answer = gateway.vision_chat(prompt, image_path)
+    if mode != "multimodal" or not _looks_like_insufficient_answer(answer):
+        return answer
+    retry_prompt = _image_direct_retry_prompt(question=question, history=history, evidence=evidence)
+    try:
+        retry_answer = gateway.vision_chat(retry_prompt, image_path, force_refresh=True)
+    except (MissingApiKey, ModelGatewayError):
+        return answer
+    if retry_answer.strip() and not _looks_like_insufficient_answer(retry_answer):
+        return retry_answer
+    return answer
+
+
+def _local_template_answer(question: str, evidence: list[EvidenceRecord], use_model: bool) -> str:
     if not use_model:
         return _fallback_answer(question, evidence, "对比模式默认不调用生成模型，以下为本地检索模板回答。")
     return _fallback_answer(question, evidence, "当前未配置 API Key，使用本地检索模板回答。")

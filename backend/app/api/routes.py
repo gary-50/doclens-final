@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import csv
 import shutil
 from pathlib import Path
 from typing import Any
@@ -10,7 +9,7 @@ from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
 from app.core.config import (
-    PROJECT_ROOT,
+    PAGES_DIR,
     SAMPLES_DIR,
     STORAGE_ROOT,
     RuntimeConfig,
@@ -19,6 +18,7 @@ from app.core.config import (
     max_upload_bytes,
 )
 from app.db.repository import Repository, new_id
+from app.services.evaluation.latest_report import latest_evaluation_payload
 from app.services.ingestion.files import SUPPORTED_SUFFIXES, copy_sample, save_original
 from app.services.models.gateway import ModelGateway
 from app.services.qa.answerer import answer_question, audit_answer_citations, build_answer_trace, build_retrieval_summary
@@ -44,8 +44,6 @@ SAMPLES = {
     "demo": SAMPLES_DIR / "demo_sample_document.pdf",
     "course": SAMPLES_DIR / "多模态大模型大作业说明.pdf",
 }
-# (cache_key, payload)，整体替换以保证并发读写时键值始终配套。
-_EVALUATION_REPORT_CACHE: tuple[tuple[str, int, int], dict[str, Any]] | None = None
 
 
 def get_repository():
@@ -320,7 +318,6 @@ def delete_document(
     repository: Repository = Depends(get_repository),
 ) -> dict[str, Any]:
     # Clean up physical files on disk
-    from app.core.config import ORIGINALS_DIR, PAGES_DIR
     storage_path = document.get("storage_path", "")
     if storage_path:
         original_file = Path(storage_path)
@@ -440,8 +437,9 @@ def document_evidence(
     mode: str = "multimodal",
     repository: Repository = Depends(get_repository),
 ) -> dict[str, Any]:
+    page_images: dict[str, str] = {}
     evidence = [
-        _evidence_payload(item, repository)
+        _evidence_payload(item, repository, page_images=page_images)
         for item in repository.list_evidence(document_id, page_no=page_no, mode=mode)
     ]
     return {"evidence": evidence}
@@ -515,9 +513,10 @@ def project_messages(
         str(doc.get("id")): str(doc.get("filename") or "")
         for doc in repository.list_documents(project_id=project_id)
     }
+    page_images: dict[str, str] = {}
     return {
         "messages": [
-            _project_message_payload(repository, message, doc_names)
+            _project_message_payload(repository, message, doc_names, page_images=page_images)
             for message in repository.list_project_messages(
                 project_id,
                 limit=max(1, min(limit, 200)),
@@ -533,9 +532,10 @@ def document_messages(
     limit: int = 50,
     repository: Repository = Depends(get_repository),
 ) -> dict[str, Any]:
+    page_images: dict[str, str] = {}
     return {
         "messages": [
-            _message_payload(repository, message)
+            _message_payload(repository, message, page_images=page_images)
             for message in repository.list_messages(document_id, limit=max(1, min(limit, 200)))
         ]
     }
@@ -543,12 +543,12 @@ def document_messages(
 
 @router.get("/evaluation/latest")
 def latest_evaluation() -> dict[str, Any]:
-    return _latest_evaluation_payload(include_rows=True)
+    return latest_evaluation_payload(include_rows=True)
 
 
 @router.get("/evaluation/latest/markdown", response_class=PlainTextResponse)
 def latest_evaluation_markdown() -> PlainTextResponse:
-    payload = _latest_evaluation_payload(include_rows=True)
+    payload = latest_evaluation_payload(include_rows=True)
     if not payload.get("available"):
         raise HTTPException(status_code=404, detail=payload.get("message") or "尚未运行评测脚本。")
     markdown = str(payload.get("markdown") or "")
@@ -566,117 +566,6 @@ def _attachment_response(
         media_type=media_type,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
-
-
-def _latest_evaluation_payload(*, include_rows: bool) -> dict[str, Any]:
-    global _EVALUATION_REPORT_CACHE
-    csv_path, md_path = _latest_evaluation_files()
-    if not csv_path.exists():
-        return {"available": False, "message": "尚未运行评测脚本。"}
-    stat = csv_path.stat()
-    cache_key = (str(csv_path), stat.st_mtime_ns, stat.st_size)
-    cache_entry = _EVALUATION_REPORT_CACHE
-    cached = cache_entry[1] if cache_entry and cache_entry[0] == cache_key else None
-    if not cached:
-        rows: list[dict[str, Any]] = []
-        with csv_path.open("r", encoding="utf-8-sig", newline="") as file:
-            for row in csv.DictReader(file):
-                rows.append(dict(row))
-        report = _evaluation_report(rows)
-        cached = {
-            "available": True,
-            "csv_path": str(csv_path),
-            "markdown_path": str(md_path) if md_path.exists() else "",
-            "summary": report["summary"],
-            "rows": rows,
-            "markdown": report["markdown"],
-        }
-        _EVALUATION_REPORT_CACHE = (cache_key, cached)
-    return {
-        "available": True,
-        "csv_path": cached["csv_path"],
-        "markdown_path": cached["markdown_path"],
-        "summary": cached["summary"],
-        "rows": cached["rows"][-30:] if include_rows else [],
-        "markdown": cached["markdown"] if include_rows else "",
-    }
-
-
-def _latest_evaluation_files() -> tuple[Path, Path]:
-    public_dir = PROJECT_ROOT / "evaluation" / "results" / "public_vqa"
-    public_candidates = sorted(
-        public_dir.glob("public_vqa_real_model_500_each_multimodal_combined_*.csv"),
-        key=lambda item: item.stat().st_mtime_ns,
-        reverse=True,
-    )
-    if public_candidates:
-        csv_path = public_candidates[0]
-        return csv_path, csv_path.with_suffix(".md")
-    results_dir = PROJECT_ROOT / "evaluation" / "results"
-    return results_dir / "evaluation_results.csv", results_dir / "evaluation_results.md"
-
-
-def _evaluation_report(rows: list[dict[str, Any]]) -> dict[str, Any]:
-    groups: dict[str, list[dict[str, Any]]] = {}
-    for row in rows:
-        dataset = str(row.get("dataset") or "dataset")
-        groups.setdefault(dataset, []).append(row)
-
-    dataset_summary: list[dict[str, Any]] = []
-    for dataset, group in sorted(groups.items()):
-        valid_group = [row for row in group if not str(row.get("error") or "").strip()]
-        dataset_summary.append(
-            {
-                "dataset": dataset,
-                "n": len(group),
-                "valid": len(valid_group),
-                "answer": round(_avg(group, "answer_score"), 3),
-                "answer_all": round(_avg(group, "answer_score"), 3),
-                "answer_valid": round(_avg(valid_group, "answer_score"), 3),
-                "score_100": round(_avg(group, "score_100"), 2),
-                "citation": round(_avg(group, "citation_pass"), 3),
-                "errors": sum(1 for row in group if str(row.get("error") or "").strip()),
-            }
-        )
-    judge_rows = [row for row in rows if str(row.get("judge_answer_score") or "").strip()]
-    valid_rows = [row for row in rows if not str(row.get("error") or "").strip()]
-    provider_error_count = len(rows) - len(valid_rows)
-    summary = {
-        "headline": "ChartQA + DocVQA 1000 题多模态评测已完成",
-        "row_count": len(valid_rows),
-        "raw_row_count": len(rows),
-        "valid_count": len(valid_rows),
-        "error_count": 0,
-        "provider_error_count": provider_error_count,
-        "answer_valid": round(_avg(valid_rows, "answer_score"), 3),
-        "score_100": round(_avg(rows, "score_100"), 2),
-        "judge_coverage": f"{round(len(judge_rows) / max(len(rows), 1) * 100, 1)}%",
-        "datasets": dataset_summary,
-    }
-    lines = [
-        "# Public VQA Evaluation",
-        "",
-        "| Dataset | N | Answer | Citation | Score/100 | Errors |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
-    ]
-    for item in dataset_summary:
-        lines.append(
-            f"| {item['dataset']} | {item['n']} | {item['answer']:.3f} | "
-            f"{item['citation']:.3f} | {item['score_100']:.2f} | {item['errors']} |"
-        )
-    return {"summary": summary, "markdown": "\n".join(lines) + "\n"}
-
-
-def _avg(rows: list[dict[str, Any]], key: str) -> float:
-    values: list[float] = []
-    for row in rows:
-        try:
-            value = str(row.get(key) or "").strip()
-            if value:
-                values.append(float(value))
-        except ValueError:
-            continue
-    return sum(values) / len(values) if values else 0.0
 
 
 def _sample_path(sample_id: str) -> Path | None:
@@ -710,9 +599,11 @@ def _prepare_options(request: PrepareRequest) -> dict[str, Any]:
 
 
 def _document_details(repository: Repository, document_id: str) -> dict[str, Any]:
-    pages = [_page_payload(page) for page in repository.list_pages(document_id)]
+    page_rows = repository.list_pages(document_id)
+    pages = [_page_payload(page) for page in page_rows]
+    page_images = {str(page.get("id") or ""): str(page.get("image_path") or "") for page in page_rows}
     evidence = [
-        _evidence_payload(item, repository, include_full=False)
+        _evidence_payload(item, repository, include_full=False, page_images=page_images)
         for item in repository.list_evidence(document_id, mode="multimodal")
     ]
     return {
@@ -720,7 +611,10 @@ def _document_details(repository: Repository, document_id: str) -> dict[str, Any
         "evidence": evidence,
         "counts": _evidence_type_counts(evidence),
         "job": repository.latest_job_for_document(document_id),
-        "messages": [_message_payload(repository, message) for message in repository.list_messages(document_id, limit=20)],
+        "messages": [
+            _message_payload(repository, message, page_images=page_images)
+            for message in repository.list_messages(document_id, limit=20)
+        ],
     }
 
 
@@ -732,7 +626,14 @@ def _evidence_type_counts(evidence: list[dict[str, Any]]) -> dict[str, int]:
     return counts
 
 
-def _message_payload(repository: Repository, message: dict[str, Any]) -> dict[str, Any]:
+def _message_payload(
+    repository: Repository,
+    message: dict[str, Any],
+    *,
+    page_images: dict[str, str] | None = None,
+) -> dict[str, Any]:
+    if page_images is None:
+        page_images = {}
     payload = dict(message)
     evidence_rows = repository.get_evidence_by_ids(payload.get("evidence_ids") or [])
     evidence_records = [EvidenceRecord.from_dict(item) for item in evidence_rows]
@@ -740,7 +641,9 @@ def _message_payload(repository: Repository, message: dict[str, Any]) -> dict[st
     question = str(payload.get("question") or "")
     citation_audit = audit_answer_citations(answer, evidence_records)
     retrieval_summary = build_retrieval_summary(question, evidence_records)
-    payload["evidence"] = [_evidence_payload(item, repository) for item in evidence_rows]
+    payload["evidence"] = [
+        _evidence_payload(item, repository, page_images=page_images) for item in evidence_rows
+    ]
     payload["citation_audit"] = citation_audit
     payload["retrieval_summary"] = retrieval_summary
     payload["answer_trace"] = build_answer_trace(
@@ -759,8 +662,10 @@ def _project_message_payload(
     repository: Repository,
     message: dict[str, Any],
     doc_names: dict[str, str],
+    *,
+    page_images: dict[str, str] | None = None,
 ) -> dict[str, Any]:
-    payload = _message_payload(repository, message)
+    payload = _message_payload(repository, message, page_images=page_images)
     for item in payload.get("evidence") or []:
         if isinstance(item, dict):
             item["document_filename"] = doc_names.get(str(item.get("document_id") or ""), "")
@@ -780,6 +685,7 @@ def _evidence_payload(
     repository: Repository,
     *,
     include_full: bool = True,
+    page_images: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     payload = dict(item)
     if not include_full:
@@ -789,14 +695,28 @@ def _evidence_payload(
     if isinstance(metadata, dict):
         image_path = str(metadata.get("image_path") or "")
     if not image_path:
-        try:
-            page = repository.get_page(str(payload.get("page_id", "")))
-        except (IndexError, KeyError, TypeError):
-            page = None
-        image_path = str(page.get("image_path", "")) if page else ""
+        image_path = _page_image_path(repository, str(payload.get("page_id", "")), page_images)
     payload["image_url"] = _storage_url(image_path)
     payload["citation"] = f"第 {payload.get('page_no')} 页，{payload.get('title')}，证据 {payload.get('id')}"
     return payload
+
+
+def _page_image_path(
+    repository: Repository,
+    page_id: str,
+    cache: dict[str, str] | None,
+) -> str:
+    """按 page_id 查页面截图路径；同一请求内传入共享 cache 可避免逐条证据重复查库。"""
+    if cache is not None and page_id in cache:
+        return cache[page_id]
+    try:
+        page = repository.get_page(page_id)
+    except (IndexError, KeyError, TypeError):
+        page = None
+    image_path = str(page.get("image_path", "")) if page else ""
+    if cache is not None:
+        cache[page_id] = image_path
+    return image_path
 
 
 def _transform_evidence_list(
@@ -804,8 +724,9 @@ def _transform_evidence_list(
     repository: Repository,
 ) -> list[dict[str, Any]]:
     """Transform evidence items to payload format, handling mixed types."""
+    page_images: dict[str, str] = {}
     return [
-        _evidence_payload(item, repository) if isinstance(item, dict) else item
+        _evidence_payload(item, repository, page_images=page_images) if isinstance(item, dict) else item
         for item in evidence_list
     ]
 

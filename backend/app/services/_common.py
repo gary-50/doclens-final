@@ -76,6 +76,21 @@ def dedupe(items: Iterable[Any]) -> list[Any]:
     return result
 
 
+def normalize_bbox(value: Any) -> list[float] | None:
+    """Validate a normalized [x0, y0, x1, y1] bbox; return None when invalid."""
+    if not isinstance(value, list) or len(value) != 4:
+        return None
+    try:
+        coords = [float(item) for item in value]
+    except (TypeError, ValueError):
+        return None
+    if any(coord < 0.0 or coord > 1.0 for coord in coords):
+        return None
+    if coords[0] >= coords[2] or coords[1] >= coords[3]:
+        return None
+    return coords
+
+
 def download_filename(filename: str, suffix: str) -> str:
     stem = Path(filename).stem if filename else ""
     safe = "".join(

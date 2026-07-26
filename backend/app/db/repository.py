@@ -181,13 +181,13 @@ class Repository:
 
     def replace_pages(self, document_id: str, pages: list[dict[str, Any]]) -> None:
         self.connection.execute("DELETE FROM pages WHERE document_id = ?", (document_id,))
-        for page in pages:
-            self.connection.execute(
-                """
-                INSERT INTO pages
-                  (id, document_id, page_no, image_path, width, height, raw_text, is_scanned)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                """,
+        self.connection.executemany(
+            """
+            INSERT INTO pages
+              (id, document_id, page_no, image_path, width, height, raw_text, is_scanned)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
                 (
                     page["id"],
                     document_id,
@@ -197,8 +197,10 @@ class Repository:
                     page["height"],
                     page.get("raw_text", ""),
                     1 if page.get("is_scanned") else 0,
-                ),
-            )
+                )
+                for page in pages
+            ],
+        )
         self.connection.commit()
 
     def list_pages(self, document_id: str) -> list[dict[str, Any]]:
@@ -232,14 +234,14 @@ class Repository:
     def replace_evidence(self, document_id: str, evidence: list[dict[str, Any]]) -> None:
         self.connection.execute("DELETE FROM embeddings WHERE document_id = ?", (document_id,))
         self.connection.execute("DELETE FROM evidence WHERE document_id = ?", (document_id,))
-        for item in evidence:
-            self.connection.execute(
-                """
-                INSERT INTO evidence
-                  (id, document_id, page_id, page_no, type, title, content, bbox,
-                   source, model, confidence, metadata)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
+        self.connection.executemany(
+            """
+            INSERT INTO evidence
+              (id, document_id, page_id, page_no, type, title, content, bbox,
+               source, model, confidence, metadata)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
                 (
                     item["id"],
                     document_id,
@@ -255,8 +257,10 @@ class Repository:
                     item.get("model", ""),
                     item.get("confidence"),
                     json.dumps(item.get("metadata") or {}, ensure_ascii=False),
-                ),
-            )
+                )
+                for item in evidence
+            ],
+        )
         self.connection.commit()
 
     def list_evidence(
@@ -334,13 +338,13 @@ class Repository:
             "DELETE FROM embeddings WHERE document_id = ? AND provider = ? AND model = ?",
             (document_id, provider, model),
         )
-        for item in embeddings:
-            self.connection.execute(
-                """
-                INSERT OR REPLACE INTO embeddings
-                  (id, evidence_id, document_id, provider, model, vector, text_hash)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
-                """,
+        self.connection.executemany(
+            """
+            INSERT OR REPLACE INTO embeddings
+              (id, evidence_id, document_id, provider, model, vector, text_hash)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
                 (
                     item["id"],
                     item["evidence_id"],
@@ -349,8 +353,10 @@ class Repository:
                     model,
                     json.dumps(item["vector"], ensure_ascii=False),
                     item["text_hash"],
-                ),
-            )
+                )
+                for item in embeddings
+            ],
+        )
         self.connection.commit()
 
     def list_embeddings(
